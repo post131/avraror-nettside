@@ -44,6 +44,10 @@
   // ---- Befaringsskjema ----
   const form = document.getElementById("befaring");
   if (form) {
+    // Forvalg av «Hva gjelder det?» fra lenker som gratis-befaring.html?gjelder=bad
+    const pre = { bad: "Oppussing av bad", lekkasje: "Lekkasje / akutt problem", bereder: "Varmtvannsbereder", avlop: "Tette rør / avløp", service: "Annet" };
+    const g = new URLSearchParams(location.search).get("gjelder");
+    if (g && pre[g] && form.elements.gjelder) form.elements.gjelder.value = pre[g];
     const msg = form.querySelector(".msg");
     const submit = form.querySelector('button[type="submit"]');
     const rules = {
