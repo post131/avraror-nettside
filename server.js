@@ -108,6 +108,11 @@ app.use("/vendor/gsap", express.static(path.join(__dirname, "node_modules", "gsa
   maxAge: "30d",
 }));
 
+// Lenis (myk scrolling) fra npm – /vendor/lenis/lenis.min.js og lenis.css
+app.use("/vendor/lenis", express.static(path.join(__dirname, "node_modules", "lenis", "dist"), {
+  maxAge: "30d",
+}));
+
 app.use((req, res) => res.status(404).sendFile(path.join(SITE, "404.html")));
 
 app.listen(PORT, () => console.log(`Avra Rør nettside kjører på :${PORT}`));

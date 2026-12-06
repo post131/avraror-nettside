@@ -18,6 +18,20 @@
   const small = matchMedia("(max-width: 760px)").matches; // lettere animasjoner på mobil
   const lift = small ? 16 : 28;
 
+  // ---- Myk scrolling (Lenis), synkronisert med GSAP/ScrollTrigger ----
+  // På mobil brukes telefonens egen scrolling; Lenis gjelder mus og styreflate.
+  if (window.Lenis) {
+    const header = $(".top");
+    const lenis = new window.Lenis({
+      duration: 1.1,
+      anchors: { offset: header ? -header.offsetHeight - 12 : 0 },
+    });
+    window.lenis = lenis;
+    if (ST) lenis.on("scroll", ST.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
   // ---- 1. Hero: tittel linje for linje, bilde som zoomer rolig ut ----
   const hero = $(".hero2");
   if (hero) {
