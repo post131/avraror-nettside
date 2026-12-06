@@ -36,7 +36,8 @@ app.use((req, res, next) => {
 
 // Gamle adresser fra WordPress-siden -> nye sider (beholder Google-rangering)
 const REDIRECTS = {
-  "/tjenester/": "/tjenester.html", "/tjenester": "/tjenester.html",
+  "/tjenester/": "/service.html", "/tjenester": "/service.html", "/tjenester.html": "/service.html",
+  "/baderom": "/bad.html", "/oppussing-av-bad": "/bad.html", "/rorleggerservice": "/service.html",
   "/om-oss/": "/om-oss.html", "/om-oss": "/om-oss.html",
   "/gratis-befaring/": "/gratis-befaring.html", "/gratis-befaring": "/gratis-befaring.html",
   "/omrader/": "/", "/blogg/": "/", "/omrader": "/", "/blogg": "/",

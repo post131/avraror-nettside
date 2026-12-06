@@ -116,7 +116,7 @@
   // ---- 6. Resten av siden: rolig inntoning når man scroller ----
   const sel = [
     ".band .head", ".band .wrap > .kicker", ".band .wrap > h2", ".brands-head",
-    ".tile", ".svc-list a", ".gallery figure", ".who > div", ".review",
+    ".tile", ".svc-list a", ".dept", ".svc-grid a", ".gallery figure", ".who > div", ".review",
     ".brands span", ".faq2 > div", ".faq details", ".cta > *", ".card2", ".service",
   ].join(",");
   const els = $$(sel).filter((el) =>
@@ -133,7 +133,7 @@
         const inView = batch.filter((el) => above.indexOf(el) < 0);
         if (above.length) gsap.set(above, { opacity: 1, y: 0, overwrite: true });
         gsap.to(inView, {
-          opacity: 1, y: 0, duration: 0.8, ease, overwrite: true,
+          opacity: 1, y: 0, duration: 0.8, ease, overwrite: true, clearProps: "transform",
           stagger: Math.min(0.09, 0.6 / Math.max(inView.length, 1)),
         });
       },
