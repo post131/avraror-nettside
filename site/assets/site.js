@@ -115,6 +115,26 @@
     document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
 
+  // Flytende «Avtal gratis befaring i dag»-knapp: vises etter hero, skjules ved andre befaringsknapper og bunnen
+  const fc = document.querySelector(".float-cta");
+  if (fc) {
+    const others = Array.from(document.querySelectorAll('a[href="gratis-befaring.html"].btn')).filter((a) => a !== fc && !a.closest(".callbar") && !a.closest("header"));
+    const foot = document.querySelector("footer.foot");
+    const tick = () => {
+      const vh = window.innerHeight;
+      const past = window.scrollY > vh * 0.8;
+      const clash = others.some((a) => { const r = a.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
+      const atFoot = foot && foot.getBoundingClientRect().top < vh;
+      const on = past && !clash && !atFoot;
+      fc.classList.toggle("on", on);
+      fc.tabIndex = on ? 0 : -1;
+      fc.setAttribute("aria-hidden", on ? "false" : "true");
+    };
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", tick);
+    tick();
+  }
+
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 }

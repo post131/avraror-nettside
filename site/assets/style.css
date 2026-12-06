@@ -381,3 +381,20 @@ a.tile:hover{color:#fff}
 @media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
 .service .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Befaring-CTA mellom seksjoner */
+.cta-strip{background:#e9f5ef;border-top:1px solid #cfe8db;border-bottom:1px solid #cfe8db}
+.cta-strip.alt{background:var(--navy);border-color:var(--navy)}
+.cta-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
+.cta-strip .t b{display:block;font-size:clamp(19px,2vw,23px);color:var(--navy);line-height:1.25}
+.cta-strip .t span{display:block;color:var(--muted);margin-top:4px}
+.cta-strip.alt .t b{color:#fff}
+.cta-strip.alt .t span{color:rgba(255,255,255,.75)}
+.cta-strip .btn{flex:none;min-height:52px;padding:14px 26px;font-size:17px}
+.cta-strip.alt .btn{background:var(--green)}
+.cta-strip.alt .btn:hover{background:var(--green-dark)}
+@media(max-width:640px){.cta-strip .btn{width:100%;justify-content:center}}
+/* Flytende knapp (PC) */
+.float-cta{position:fixed;right:24px;bottom:24px;z-index:55;box-shadow:0 10px 28px rgba(14,30,46,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.float-cta.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:860px){.float-cta{display:none}}
