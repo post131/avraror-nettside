@@ -103,6 +103,11 @@ app.use(express.static(SITE, {
   },
 }));
 
+// GSAP (animasjoner) fra npm – brukes i sidene som /vendor/gsap/gsap.min.js
+app.use("/vendor/gsap", express.static(path.join(__dirname, "node_modules", "gsap", "dist"), {
+  maxAge: "30d",
+}));
+
 app.use((req, res) => res.status(404).sendFile(path.join(SITE, "404.html")));
 
 app.listen(PORT, () => console.log(`Avra Rør nettside kjører på :${PORT}`));
