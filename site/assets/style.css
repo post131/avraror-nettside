@@ -340,3 +340,16 @@ a.tile:hover{color:#fff}
 @media(max-width:900px){.reviews{grid-template-columns:1fr}}
 .gallery{grid-template-rows:none;grid-auto-rows:clamp(220px,27vw,380px);height:auto}
 @media(max-width:760px){.gallery{grid-auto-rows:auto}}
+
+/* ---- Animasjoner (GSAP, se assets/anim.js) ---- */
+.anim-wait .hero2 .txt > *,.anim-wait .hero2 .stamp{opacity:0}
+.steps.piped li{position:relative;border-top-color:#d5dee7}
+.dark .steps.piped li{border-top-color:rgba(255,255,255,.18)}
+.steps.piped .pipe{position:absolute;left:0;right:0;top:-3px;height:3px;background:linear-gradient(90deg,#4fa3e0,var(--blue));transform-origin:left center;transform:scaleX(0)}
+.dark .steps.piped .pipe{background:#4fa3e0}
+.steps.piped li::before{transform:scale(calc(.86 + .14 * var(--lit,1)));transition:none}
+.steps.piped li > h3,.steps.piped li > p{opacity:calc(.45 + .55 * var(--lit,1))}
+@supports (background:color-mix(in srgb,red,blue)){
+  .steps.piped li::before{background:color-mix(in srgb,var(--blue) calc(var(--lit,1) * 100%),#c3d0dc)}
+}
+@media (prefers-reduced-motion:reduce){.anim-wait .hero2 .txt > *,.anim-wait .hero2 .stamp{opacity:1}}
