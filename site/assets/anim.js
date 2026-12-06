@@ -90,12 +90,12 @@
   if (big) {
     const target = parseFloat(big.textContent.replace(",", "."));
     if (!isNaN(target)) {
-      const n = { v: 0 };
+      const n = { v: 1 };
       const show = () => { big.textContent = n.v.toFixed(1).replace(".", ","); };
       big.setAttribute("aria-label", big.textContent);
       gsap.to(n, {
-        v: target, duration: 1.6, ease: "power2.out", onUpdate: show,
-        scrollTrigger: { trigger: big, start: "top 88%", once: true },
+        v: target, duration: 3.6, ease: "power1.inOut", delay: 0.3, onUpdate: show,
+        scrollTrigger: { trigger: big, start: "top 78%", once: true },
       });
       show();
     }
@@ -103,13 +103,15 @@
   $$(".review .stars").forEach((el) => {
     el.innerHTML = Array.from(el.textContent.trim()).map((c) => '<span aria-hidden="true">' + c + "</span>").join("");
   });
+  // Stjernene tennes én og én (1 → 5) i hver omtale, rolig nok til at man ser det
   $$(".reviews").forEach((wrap) => {
-    const stars = $$(".stars span", wrap);
-    if (!stars.length) return;
-    gsap.set(stars, { display: "inline-block" });
-    gsap.from(stars, {
-      scale: 0, opacity: 0, duration: 0.45, stagger: 0.05, ease: "back.out(2.4)", delay: 0.35,
-      scrollTrigger: { trigger: wrap, start: "top 85%", once: true },
+    const rows = $$(".stars", wrap);
+    if (!rows.length) return;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: "top 78%", once: true }, delay: 0.4 });
+    rows.forEach((row, r) => {
+      const stars = $$("span", row);
+      gsap.set(stars, { display: "inline-block" });
+      tl.from(stars, { scale: 0, opacity: 0, duration: 0.5, stagger: 0.45, ease: "back.out(2.2)" }, r * 0.35);
     });
   });
 
