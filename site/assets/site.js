@@ -13,6 +13,14 @@
   // ---- Samtykke: Google Ads-taggen lastes først når besøkende sier ja ----
   const ADS_ID = "AW-17847342826"; // Sjekk at dette er Avra Rør sin egen Google Ads-konto
   const KEY = "avra-samtykke";
+  // Konverteringshandlinger i Google Ads (opprettet 9. des. 2026)
+  const CONV_TELEFON = ADS_ID + "/F94HCOSA_8gdEOqto75C"; // Klikk på telefonnummer (nettside)
+  const CONV_SKJEMA = ADS_ID + "/nd8hCOeA_8gdEOqto75C";  // Skjema sendt – gratis befaring
+  // Telle klikk på telefonnumre (bare når taggen er lastet, dvs. etter samtykke)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a && window.gtag) window.gtag("event", "conversion", { send_to: CONV_TELEFON, value: 1.0, currency: "NOK" });
+  });
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
     set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} },
@@ -99,7 +107,10 @@
         form.reset();
         msg.className = "msg ok";
         msg.textContent = "Takk! Vi har fått forespørselen din og tar kontakt i løpet av neste arbeidsdag.";
-        if (window.gtag) window.gtag("event", "generate_lead");
+        if (window.gtag) {
+          window.gtag("event", "generate_lead");
+          window.gtag("event", "conversion", { send_to: CONV_SKJEMA, value: 1.0, currency: "NOK" });
+        }
       } catch (err) {
         msg.className = "msg no";
         msg.textContent = "Beklager, meldingen ble ikke sendt. Ring oss på 468 73 123 eller send e-post til post@avraror.no.";
